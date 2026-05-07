@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redis To-Do List</title>
+    <style>
+        .completed { text-decoration: line-through; color: gray; }
+        li { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h1>To-Do List</h1>
+    
+    <form action="/add" method="post">
+        <input type="text" name="title" placeholder="New task..." required>
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        {% for todo in todos %}
+        <li>
+            <span class="{{ 'completed' if todo.completed == 'True' else '' }}">
+                {{ todo.title }}
+            </span>
+            
+            <form action="/toggle/{{ todo.id }}" method="post" style="display:inline;">
+                <button type="submit">Mark {{ 'Pending' if todo.completed == 'True' else 'Done' }}</button>
+            </form>
+
+            <form action="/delete/{{ todo.id }}" method="post" style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
